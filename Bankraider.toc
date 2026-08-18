@@ -1,0 +1,7 @@
+## Interface: 11200
+## Title: Bankraider
+## Notes: Automated raid group management for bank alt farming. Automatically invites main character, converts to raid, promotes to assist, and sets loot to free for all.
+## Author: Cinos
+## Version: 1.0
+## SavedVariables: BankraiderDB
+Bankraider.xml

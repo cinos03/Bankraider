@@ -1,0 +1,186 @@
+<Ui>
+	<Script file="Bankraider.lua"/>
+	
+	<Frame name="BankraiderFrame" toplevel="true" movable="true" enableMouse="true" hidden="true" parent="UIParent">
+		<Size>
+			<AbsDimension x="350" y="280"/>
+		</Size>
+		<Anchors>
+			<Anchor point="CENTER"/>
+		</Anchors>
+		<Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background" edgeFile="Interface\DialogFrame\UI-DialogBox-Border" tile="true">
+			<BackdropInsets>
+				<AbsInset left="11" right="12" top="12" bottom="11"/>
+			</BackdropInsets>
+			<TileSize>
+				<AbsValue val="32"/>
+			</TileSize>
+			<EdgeSize>
+				<AbsValue val="32"/>
+			</EdgeSize>
+		</Backdrop>
+		<Scripts>
+			<OnLoad>
+				this:RegisterForDrag("LeftButton")
+			</OnLoad>
+			<OnDragStart>
+				this:StartMoving()
+			</OnDragStart>
+			<OnDragStop>
+				this:StopMovingOrSizing()
+			</OnDragStop>
+		</Scripts>
+		
+		<Frames>
+			<EditBox name="BankraiderCharacterInput" letters="20">
+				<Size>
+					<AbsDimension x="200" y="20"/>
+				</Size>
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="0" y="-90"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Backdrop bgFile="Interface\Tooltips\UI-Tooltip-Background" edgeFile="Interface\Tooltips\UI-Tooltip-Border" tile="true">
+					<EdgeSize>
+						<AbsValue val="16"/>
+					</EdgeSize>
+					<TileSize>
+						<AbsValue val="16"/>
+					</TileSize>
+					<BackdropInsets>
+						<AbsInset left="5" right="5" top="5" bottom="5"/>
+					</BackdropInsets>
+				</Backdrop>
+				<Scripts>
+					<OnEscapePressed>
+						this:ClearFocus()
+					</OnEscapePressed>
+					<OnEnterPressed>
+						this:ClearFocus()
+						if Bankraider then
+							Bankraider:SaveCharacterName()
+						end
+					</OnEnterPressed>
+				</Scripts>
+				<FontString inherits="ChatFontNormal"/>
+			</EditBox>
+			
+			<Button name="BankraiderToggleButton" inherits="UIPanelButtonTemplate">
+				<Size>
+					<AbsDimension x="80" y="25"/>
+				</Size>
+				<Anchors>
+					<Anchor point="TOP" relativeTo="BankraiderCharacterInput" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="-50" y="-20"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						if Bankraider then
+							Bankraider:ToggleActive()
+						end
+					</OnClick>
+				</Scripts>
+			</Button>
+			
+			<Button name="BankraiderCloseButton" inherits="UIPanelButtonTemplate">
+				<Size>
+					<AbsDimension x="60" y="25"/>
+				</Size>
+				<Anchors>
+					<Anchor point="TOP" relativeTo="BankraiderCharacterInput" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="50" y="-20"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						BankraiderFrame:Hide()
+					</OnClick>
+				</Scripts>
+			</Button>
+			
+			<CheckButton name="BankraiderAntiAFKCheck">
+				<Size>
+					<AbsDimension x="20" y="20"/>
+				</Size>
+				<Anchors>
+					<Anchor point="TOP" relativeTo="BankraiderToggleButton" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="-100" y="-25"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						if Bankraider then
+							Bankraider:ToggleAntiAFK()
+						end
+					</OnClick>
+				</Scripts>
+				<NormalTexture file="Interface\Buttons\UI-CheckBox-Up"/>
+				<PushedTexture file="Interface\Buttons\UI-CheckBox-Down"/>
+				<HighlightTexture file="Interface\Buttons\UI-CheckBox-Highlight" alphaMode="ADD"/>
+				<CheckedTexture file="Interface\Buttons\UI-CheckBox-Check"/>
+			</CheckButton>
+		</Frames>
+		
+		<FontStrings>
+			<FontString name="BankraiderTitleText" inherits="GameFontNormalLarge">
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="0" y="-15"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+			</FontString>
+			
+			<FontString name="BankraiderInstructions" inherits="GameFontNormalSmall">
+				<Anchors>
+					<Anchor point="TOP" relativeTo="BankraiderTitleText" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="0" y="-8"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+			</FontString>
+			
+			<FontString name="BankraiderInputLabel" inherits="GameFontNormal">
+				<Anchors>
+					<Anchor point="BOTTOM" relativeTo="BankraiderCharacterInput" relativePoint="TOP">
+						<Offset>
+							<AbsDimension x="0" y="5"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+			</FontString>
+			
+			<FontString name="BankraiderAntiAFKLabel" inherits="GameFontNormalSmall">
+				<Anchors>
+					<Anchor point="LEFT" relativeTo="BankraiderAntiAFKCheck" relativePoint="RIGHT">
+						<Offset>
+							<AbsDimension x="5" y="0"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+			</FontString>
+			
+			<FontString name="BankraiderStatusText" inherits="GameFontNormal">
+				<Anchors>
+					<Anchor point="TOP" relativeTo="BankraiderAntiAFKCheck" relativePoint="BOTTOM">
+						<Offset>
+							<AbsDimension x="0" y="-15"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+			</FontString>
+		</FontStrings>
+	</Frame>
+</Ui>
